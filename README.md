@@ -19,6 +19,12 @@ Vite выведет адрес для просмотра. Команда `npm ru
 
 ## Ссылки и материалы
 
-Адреса установщиков обновляются в `src/links.ts`. Они ведут к файлам [Releases приложения Takt](https://github.com/Alex-De-Vep/takt/releases). Номера версий и сведения о сборках указаны в разделе загрузок в `src/App.tsx`.
+Адреса установщиков обновляются в `src/pages/home/config/product-links.ts`. Они ведут к файлам [Releases приложения Takt](https://github.com/Alex-De-Vep/takt/releases). Номера версий и сведения о сборках указаны в разделе загрузок в `src/pages/home/ui/DownloadSection.tsx`.
 
 Иконка Takt и снимки с демонстрационными данными взяты из [репозитория приложения](https://github.com/Alex-De-Vep/takt). Лицензия и уведомление об авторских правах находятся в `public/licenses/takt/`.
+
+## Структура проекта
+
+- `src/app/` — запуск React и глобальные стили.
+- `src/pages/home/` — главная страница, её сценарии, ссылки и снимки интерфейса. Публичный вход — `index.ts`.
+- `src/shared/ui/brand/` — общий логотип и иконка Takt.

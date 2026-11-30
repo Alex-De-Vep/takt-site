@@ -153,6 +153,7 @@
   isolation: isolate;
   margin-top: clamp(1.65rem, 3.8vw, 2.65rem);
   padding: clamp(.8rem, 4.3vw, 3.2rem);
+  padding-block-end: 3.7rem;
   overflow: hidden;
   border: 1px solid #e4d9ed;
   border-radius: clamp(1rem, 3.2vw, 2.6rem);
@@ -192,6 +193,26 @@
   border-radius: .8rem;
   background: #f7f7f7;
   box-shadow: 0 1rem 2.5rem #291d4738;
+}
+
+.workspace-playback {
+  position: absolute;
+  inset-inline-end: clamp(.8rem, 4.3vw, 3.2rem);
+  inset-block-end: .55rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--purple-deep);
+  cursor: pointer;
+}
+
+.workspace-playback:hover {
+  background: #f3eaff;
 }
 
 .content-section h2 {

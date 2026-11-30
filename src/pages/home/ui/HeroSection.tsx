@@ -1,10 +1,20 @@
 import DownloadRounded from '@mui/icons-material/DownloadRounded'
-import { useEffect, useRef } from 'react'
+import PauseRounded from '@mui/icons-material/PauseRounded'
+import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded'
+import { useEffect, useRef, useState } from 'react'
 import movingDemo from './demo/moving-demo.mp4'
 import movingDemoPoster from './demo/moving-demo-poster.jpg'
 
+function playDemo(video: HTMLVideoElement) {
+  void video.play().catch(() => {
+    // The play button remains available if the browser rejects playback.
+  })
+}
+
 export function HeroSection() {
   const demoRef = useRef<HTMLVideoElement>(null)
+  const allowAutoplay = useRef(true)
+  const [isPlaying, setIsPlaying] = useState(false)
 
   useEffect(() => {
     const video = demoRef.current
@@ -16,14 +26,26 @@ export function HeroSection() {
       if (entry.intersectionRatio < 0.25) return
 
       observer.disconnect()
-      void video.play().catch(() => {
-        // The native controls can start playback when autoplay is blocked.
-      })
+      if (allowAutoplay.current) playDemo(video)
     }, { threshold: 0.25 })
 
     observer.observe(video)
     return () => observer.disconnect()
   }, [])
+
+  const playbackLabel = isPlaying ? 'Приостановить демонстрацию' : 'Воспроизвести демонстрацию'
+
+  function togglePlayback() {
+    const video = demoRef.current
+    if (!video) return
+
+    allowAutoplay.current = false
+    if (video.paused) {
+      playDemo(video)
+    } else {
+      video.pause()
+    }
+  }
 
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -42,6 +64,7 @@ export function HeroSection() {
         <figure className="workspace-preview">
           <video
             ref={demoRef}
+            id="moving-demo"
             className="workspace-video"
             src={movingDemo}
             poster={movingDemoPoster}
@@ -49,12 +72,23 @@ export function HeroSection() {
             height="824"
             aria-label="Демонстрация Takt. Подготовка к переезду"
             preload="none"
-            controls
             muted
             playsInline
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={() => setIsPlaying(false)}
           >
             <a href={movingDemo}>Открыть видео о подготовке к переезду</a>
           </video>
+          <button
+            type="button"
+            className="workspace-playback"
+            aria-label={playbackLabel}
+            aria-controls="moving-demo"
+            onClick={togglePlayback}
+          >
+            {isPlaying ? <PauseRounded fontSize="small" /> : <PlayArrowRounded fontSize="small" />}
+          </button>
         </figure>
       </div>
     </section>

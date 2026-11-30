@@ -4,6 +4,8 @@ const release = `${repository}/releases/download/preview-downloads-v0.3.37`
 
 export const links = {
   repository,
+  contact: 'https://github.com/Alex-De-Vep',
+  feedback: `${repository}/issues`,
   releases: `${repository}/releases`,
   help: `${source}/apps/macos/Packages/PlannerLocalization/Sources/PlannerLocalization/Resources/ru.lproj/Help.md`,
   privacy: `${source}/docs/privacy.md`,

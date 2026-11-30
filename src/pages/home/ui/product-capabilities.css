@@ -1,0 +1,116 @@
+.product-capabilities > h2 {
+  text-align: center;
+}
+
+.capability-list {
+  display: grid;
+  gap: clamp(.85rem, 2vw, 1.25rem);
+  margin: clamp(1.7rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capability-card {
+  --capability-ink: #522ba0;
+  --capability-wash: #eee5fb;
+  display: grid;
+  grid-template-areas: "visual copy";
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4.5vw, 4rem);
+  padding: clamp(1rem, 2.8vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: clamp(1.25rem, 2.6vw, 2rem);
+  background: var(--paper);
+}
+
+.capability-card:nth-child(even) {
+  grid-template-areas: "copy visual";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
+.capability-card[data-tone="mint"] {
+  --capability-ink: #226354;
+  --capability-wash: #e2f5ee;
+}
+
+.capability-card[data-tone="blue"] {
+  --capability-ink: #254f8f;
+  --capability-wash: #e8f0fd;
+}
+
+.capability-copy {
+  grid-area: copy;
+}
+
+.capability-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .7rem;
+  color: var(--capability-ink);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.product-capabilities .capability-copy h3 {
+  font-size: clamp(1.45rem, 2.8vw, 2.4rem);
+}
+
+.capability-description {
+  max-width: 39ch;
+  margin-top: .65rem;
+  color: var(--muted);
+}
+
+.capability-visual {
+  grid-area: visual;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  padding: clamp(.85rem, 2.45vw, 1.65rem);
+  border-radius: clamp(.85rem, 2vw, 1.4rem);
+  background: radial-gradient(ellipse at 75% 15%, #ffffffa6, transparent 75%), var(--capability-wash);
+}
+
+.capability-visual img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 14rem;
+  border-radius: .65rem;
+  background: white;
+  box-shadow: 0 .4rem 1rem #21183318;
+  object-fit: contain;
+}
+
+.capability-visual[data-layout="widgets"] img {
+  background: transparent;
+  box-shadow: none;
+}
+
+.capability-visual[data-layout="devices"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .35fr);
+  justify-items: center;
+  gap: .7rem;
+}
+
+.capability-visual[data-layout="devices"] img {
+  width: 100%;
+  height: auto;
+  max-height: 13.5rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 43rem) {
+  .capability-card,
+  .capability-card:nth-child(even) {
+    grid-template-areas: "copy" "visual";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capability-visual {
+    min-height: 0;
+  }
+}

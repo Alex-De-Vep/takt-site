@@ -50,7 +50,7 @@ export function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="shell hero-copy">
-        <h1 id="hero-title">Сделай первый шаг.<br /> <span>Найди свой ритм&nbsp;в&nbsp;жизни</span></h1>
+        <h1 id="hero-title">Сделай первый шаг<br /> <span>К цели в своём ритме</span></h1>
         <p>От идеи к задаче в своём темпе. Записывай мысли, разбивай дела на шаги с ассистентом и выделяй время в календаре.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#download">

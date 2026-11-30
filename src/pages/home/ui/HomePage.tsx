@@ -1,34 +1,25 @@
-import DownloadRounded from '@mui/icons-material/DownloadRounded'
 import GitHub from '@mui/icons-material/GitHub'
 import { Brand } from '@/shared/ui/brand'
 import { links } from '../config/product-links'
 import { AssistantSection } from './AssistantSection'
 import { DownloadSection } from './DownloadSection'
 import { HeroSection } from './HeroSection'
+import { ProductCapabilitiesSection } from './ProductCapabilitiesSection'
 import { ScenariosSection } from './ScenariosSection'
+import { SiteHeader } from './SiteHeader'
 import './home-page.css'
 
 export function HomePage() {
   return (
     <div id="top">
       <a className="skip-link" href="#main">Перейти к содержанию</a>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <Brand />
-          <nav className="header-nav" aria-label="По странице">
-            <a href="#features">Сценарии</a>
-            <a href="#assistant">ИИ-помощник</a>
-          </nav>
-          <a className="button button-outline" href="#download">
-            <DownloadRounded fontSize="small" /> Скачать
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main" tabIndex={-1}>
         <HeroSection />
         <ScenariosSection />
         <AssistantSection />
+        <ProductCapabilitiesSection />
         <DownloadSection />
       </main>
 

@@ -62,24 +62,33 @@ export function HeroSection() {
       </div>
       <div className="shell">
         <figure className="workspace-preview">
-          <video
-            ref={demoRef}
-            id="moving-demo"
-            className="workspace-video"
-            src={movingDemo}
-            poster={movingDemoPoster}
-            width="1600"
-            height="824"
-            aria-label="Демонстрация Takt. Подготовка к переезду"
-            preload="none"
-            muted
-            playsInline
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onEnded={() => setIsPlaying(false)}
-          >
-            <a href={movingDemo}>Открыть видео о подготовке к переезду</a>
-          </video>
+          <div className="workspace-stage">
+            <div className="workspace-pulses" aria-hidden="true" data-playing={isPlaying}>
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <video
+              ref={demoRef}
+              id="moving-demo"
+              className="workspace-video"
+              src={movingDemo}
+              poster={movingDemoPoster}
+              width="1600"
+              height="824"
+              aria-label="Демонстрация Takt. Подготовка к переезду"
+              preload="none"
+              muted
+              loop
+              playsInline
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onEnded={() => setIsPlaying(false)}
+            >
+              <a href={movingDemo}>Открыть видео о подготовке к переезду</a>
+            </video>
+          </div>
           <button
             type="button"
             className="workspace-playback"
